@@ -1,0 +1,359 @@
+# Lowe's Simpson Strong-Tie products, as aliases of Simpson Strong-Tie's own
+# parts: //pub/svc/commerce/simpson-strong-tie/us, its American range, a part
+# per product code built from the product's own 3D model (IFC). Each alias is
+# what Lowe's sells under its own SKU, with as many to the SKU as its
+# listing says; being an alias of Simpson Strong-Tie's part is what makes
+# Lowe's a place to buy that product, for any assembly that names it.
+#
+# A product Lowe's sells under a code of its own is the part of the code it
+# is made from: a pack ('SDWS22600DB-R50', fifty SDWS22600DB) or another
+# finish of the same shape ('LUS26Z', the ZMAX finish of LUS26) - each says
+# so. A product whose stated size differs from the part's (a 25 ft. coil of
+# a strap sold in 150 ft. ones) is left out, and so is one Simpson
+# Strong-Tie has no 3D model of.
+#
+# 35 products, found on lowes.com's product pages through a web search on
+# 2026-12-16 (lowes.com turns automated clients away).
+#
+# Simpson Strong-Tie's American range is served to users in the United States
+# only (see its package), so these aliases are too: elsewhere, the part they
+# name is not there.
+
+desc: Lowe's Simpson Strong-Tie products, as aliases of Simpson Strong-Tie's own parts (in the United States)
+
+# The first PartCAD that reads IFC files, which Simpson Strong-Tie's parts are.
+partcad: ">=0.10.97"
+
+suppliers:
+  - //pub/svc/commerce/lowes:lowes
+
+parts:
+  a35:
+    desc: "Simpson Strong-Tie A35 18-Gauge G90 Galvanized Framing Angle"
+    type: alias
+    source: //pub/svc/commerce/simpson-strong-tie/us:A35
+    url: https://www.lowes.com/pd/Simpson-Strong-Tie-4-1-2-in-18-Gauge-Wood-to-Wood-Galvanized-Framing-Angle/1002550288
+    vendor: lowes
+    sku: "1002550288"
+    count_per_sku: 1
+
+  a35ss:
+    desc: "Simpson Strong-Tie A35 18-Gauge Stainless Steel Framing Angle"
+    # A35SS is A35 in another finish (the same shape).
+    type: alias
+    source: //pub/svc/commerce/simpson-strong-tie/us:A35
+    url: https://www.lowes.com/pd/Simpson-Strong-Tie-A35SS-Framing-Angle-Stainless-Steel/3006424
+    vendor: lowes
+    sku: "3006424"
+    count_per_sku: 1
+
+  a35z:
+    desc: "Simpson Strong-Tie A35 18-Gauge ZMAX Framing Angle"
+    # A35Z is A35 in another finish (the same shape).
+    type: alias
+    source: //pub/svc/commerce/simpson-strong-tie/us:A35
+    url: https://www.lowes.com/pd/Simpson-Strong-Tie-Framing-Angle-Z-MAX/3006426
+    vendor: lowes
+    sku: "3006426"
+    count_per_sku: 1
+
+  aba44z:
+    desc: "Simpson Strong-Tie ABA 4-in x 4-in ZMAX Adjustable Standoff Post Base"
+    type: alias
+    source: //pub/svc/commerce/simpson-strong-tie/us:ABA44Z
+    url: https://www.lowes.com/pd/Simpson-Strong-Tie-4-in-x-4-in-Triple-Zinc-Wood-to-Concrete-Retrofit-Base/3006427
+    vendor: lowes
+    sku: "3006427"
+    count_per_sku: 1
+
+  abu1010rz:
+    desc: "Simpson Strong-Tie ABU 10-in x 10-in Rough ZMAX Adjustable Standoff Post Base"
+    type: alias
+    source: //pub/svc/commerce/simpson-strong-tie/us:ABU1010RZ
+    url: https://www.lowes.com/pd/Simpson-Strong-Tie-ABU-ZMAX-174-Galvanized-Adjustable-Post-Base-for-10x10-Rough/5001528893
+    vendor: lowes
+    sku: "5001528893"
+    count_per_sku: 1
+
+  abu88rz:
+    desc: "Simpson Strong-Tie ABU 8-in x 8-in Rough ZMAX Adjustable Standoff Post Base"
+    type: alias
+    source: //pub/svc/commerce/simpson-strong-tie/us:ABU88RZ
+    url: https://www.lowes.com/pd/Simpson-Strong-Tie-ABU-ZMAX-174-Galvanized-Adjustable-Standoff-Post-Base-for-8x8-Rough/5001171977
+    vendor: lowes
+    sku: "5001171977"
+    count_per_sku: 1
+
+  ac4:
+    desc: "Simpson Strong-Tie AC 4-in x 4-in G90 Galvanized Adjustable Post Cap"
+    type: alias
+    source: //pub/svc/commerce/simpson-strong-tie/us:AC4
+    url: https://www.lowes.com/pd/Simpson-Strong-Tie-4-in-x-4-in-G90-Galvanized-Wood-To-Wood-Cap/5001880715
+    vendor: lowes
+    sku: "5001880715"
+    count_per_sku: 1
+
+  bc46:
+    desc: "Simpson Strong-Tie BC 4-in x 6-in G90 Galvanized Post Cap"
+    type: alias
+    source: //pub/svc/commerce/simpson-strong-tie/us:BC46
+    url: https://www.lowes.com/pd/Simpson-Strong-Tie-Steel-G90-Post-Cap-Common-6-in-Actual-3-in/1002624550
+    vendor: lowes
+    sku: "1002624550"
+    count_per_sku: 1
+
+  bcs2-2-4z:
+    desc: "Simpson Strong-Tie BCS 2-in x 4-in ZMAX Post Cap"
+    # BCS2-2/4Z is BCS2-2/4 in another finish (the same shape).
+    type: alias
+    source: //pub/svc/commerce/simpson-strong-tie/us:BCS2-2/4
+    url: https://www.lowes.com/pd/Simpson-Strong-Tie-Steel-G185-Post-Cap-Common-4-in-Actual-3-in/3047115
+    vendor: lowes
+    sku: "3047115"
+    count_per_sku: 1
+
+  dtt2z:
+    desc: "Simpson Strong-Tie DTT 2-in x 4-in Single 14-Gauge ZMAX Deck Tension Tie"
+    type: alias
+    source: //pub/svc/commerce/simpson-strong-tie/us:DTT2Z
+    url: https://www.lowes.com/pd/Simpson-Strong-Tie-2-in-x-4-in-14-Gauge-Triple-Zinc-Deck-Tie/1002693834
+    vendor: lowes
+    sku: "1002693834"
+    count_per_sku: 1
+
+  dtt2z-r2:
+    desc: "Simpson Strong-Tie DTT 2-in x 4-in Single 14-Gauge ZMAX Deck Tension Tie (2-Pack)"
+    # DTT2Z-R2 is a pack of DTT2Z.
+    type: alias
+    source: //pub/svc/commerce/simpson-strong-tie/us:DTT2Z
+    url: https://www.lowes.com/pd/Simpson-Strong-Tie-2-in-x-4-in-14-Gauge-Triple-Zinc-Deck-Tie-2-Pack/1002708646
+    vendor: lowes
+    sku: "1002708646"
+    count_per_sku: 2
+
+  h10a:
+    desc: "Simpson Strong-Tie H10A 18-Gauge Galvanized Hurricane Tie"
+    type: alias
+    source: //pub/svc/commerce/simpson-strong-tie/us:H10A
+    url: https://www.lowes.com/pd/Simpson-Strong-Tie-H10A-18-Gauge-Galvanized-Hurricane-Tie/1002748640
+    vendor: lowes
+    sku: "1002748640"
+    count_per_sku: 1
+
+  h10s:
+    desc: "Simpson Strong-Tie H10S 18-Gauge Galvanized Hurricane Tie"
+    type: alias
+    source: //pub/svc/commerce/simpson-strong-tie/us:H10S
+    url: https://www.lowes.com/pd/Simpson-Strong-Tie-H10S-18-Gauge-Galvanized-Hurricane-Tie/5001172011
+    vendor: lowes
+    sku: "5001172011"
+    count_per_sku: 1
+
+  h14:
+    desc: "Simpson Strong-Tie H14 18-Gauge Galvanized Hurricane Tie"
+    type: alias
+    source: //pub/svc/commerce/simpson-strong-tie/us:H14
+    url: https://www.lowes.com/pd/Simpson-Strong-Tie-H14-18-Gauge-Galvanized-Hurricane-Tie/5001172055
+    vendor: lowes
+    sku: "5001172055"
+    count_per_sku: 1
+
+  h2-5a:
+    desc: "Simpson Strong-Tie H2.5A 18-Gauge Galvanized Hurricane Tie"
+    type: alias
+    source: //pub/svc/commerce/simpson-strong-tie/us:H2.5A
+    url: https://www.lowes.com/pd/Simpson-Strong-Tie-H2-5A-18-Gauge-Galvanized-Hurricane-Tie/1002748772
+    vendor: lowes
+    sku: "1002748772"
+    count_per_sku: 1
+
+  h2-5az:
+    desc: "Simpson Strong-Tie H2.5A 18-Gauge ZMAX Hurricane Tie"
+    # H2.5AZ is H2.5A in another finish (the same shape).
+    type: alias
+    source: //pub/svc/commerce/simpson-strong-tie/us:H2.5A
+    url: https://www.lowes.com/pd/Simpson-Strong-Tie-H2-5AZ-Hurricane-Tie-Z-Max/1005125
+    vendor: lowes
+    sku: "1005125"
+    count_per_sku: 1
+
+  h6:
+    desc: "Simpson Strong-Tie H6 16-Gauge Galvanized Hurricane Tie"
+    type: alias
+    source: //pub/svc/commerce/simpson-strong-tie/us:H6
+    url: https://www.lowes.com/pd/Simpson-Strong-Tie-H6-16-Gauge-Galvanized-Hurricane-Tie/5001171839
+    vendor: lowes
+    sku: "5001171839"
+    count_per_sku: 1
+
+  hdu2:
+    desc: "Simpson Strong-Tie HDU2 14-Gauge G90 Galvanized Holdown"
+    # HDU2 is HDU2-SDS2.5, which is sold with its fasteners.
+    type: alias
+    source: //pub/svc/commerce/simpson-strong-tie/us:HDU2-SDS2.5
+    url: https://www.lowes.com/pd/Simpson-Strong-Tie-8-3-4-in-14-Gauge-Wood-to-Wood-Galvanized-Holdown/1002739996
+    vendor: lowes
+    sku: "1002739996"
+    count_per_sku: 1
+
+  l50:
+    desc: "Simpson Strong-Tie L50 5-in 16-Gauge G90 Galvanized Reinforcing L Angle"
+    type: alias
+    source: //pub/svc/commerce/simpson-strong-tie/us:L50
+    url: https://www.lowes.com/pd/Simpson-Strong-Tie-L50-5-in-L-Angle/1002624520
+    vendor: lowes
+    sku: "1002624520"
+    count_per_sku: 1
+
+  l50z:
+    desc: "Simpson Strong-Tie L50 5-in 16-Gauge ZMAX Reinforcing L Angle"
+    # L50Z is L50 in another finish (the same shape).
+    type: alias
+    source: //pub/svc/commerce/simpson-strong-tie/us:L50
+    url: https://www.lowes.com/pd/Simpson-Strong-Tie-5-in-L-Angle-Z-MAX/3044700
+    vendor: lowes
+    sku: "3044700"
+    count_per_sku: 1
+
+  l70:
+    desc: "Simpson Strong-Tie L70 7-in 16-Gauge Galvanized Reinforcing L Angle"
+    type: alias
+    source: //pub/svc/commerce/simpson-strong-tie/us:L70
+    url: https://www.lowes.com/pd/Simpson-Strong-Tie-7-in-16-Gauge-Galvanized-Reinforcing-L-Angle/1003166404
+    vendor: lowes
+    sku: "1003166404"
+    count_per_sku: 1
+
+  l70z:
+    desc: "Simpson Strong-Tie L70 7-in 16-Gauge ZMAX Reinforcing L Angle"
+    # L70Z is L70 in another finish (the same shape).
+    type: alias
+    source: //pub/svc/commerce/simpson-strong-tie/us:L70
+    url: https://www.lowes.com/pd/Simpson-Strong-Tie-L70Z-7-in-L-Angle-Z-Max/1103157
+    vendor: lowes
+    sku: "1103157"
+    count_per_sku: 1
+
+  l90:
+    desc: "Simpson Strong-Tie L90 9-in 16-Gauge G90 Galvanized Reinforcing L Angle"
+    type: alias
+    source: //pub/svc/commerce/simpson-strong-tie/us:L90
+    url: https://www.lowes.com/pd/Simpson-Strong-Tie-9-in-16-Gauge-Wood-to-Wood-Galvanized-Angle/1002965794
+    vendor: lowes
+    sku: "1002965794"
+    count_per_sku: 1
+
+  l90z:
+    desc: "Simpson Strong-Tie L90 9-in 16-Gauge ZMAX Reinforcing L Angle"
+    # L90Z is L90 in another finish (the same shape).
+    type: alias
+    source: //pub/svc/commerce/simpson-strong-tie/us:L90
+    url: https://www.lowes.com/pd/Simpson-Strong-Tie-9-in-L-Angle-Z-MAX/1002624460
+    vendor: lowes
+    sku: "1002624460"
+    count_per_sku: 1
+
+  lsta15:
+    desc: "Simpson Strong-Tie LSTA 15-in 20-Gauge Galvanized Strap Tie"
+    type: alias
+    source: //pub/svc/commerce/simpson-strong-tie/us:LSTA15
+    url: https://www.lowes.com/pd/Simpson-Strong-Tie-LSTA-15-in-20-Gauge-Galvanized-Steel-Strap-Wood-To-Wood/5015577283
+    vendor: lowes
+    sku: "5015577283"
+    count_per_sku: 1
+
+  lus210z:
+    desc: "Simpson Strong-Tie LUS 2-in x 10-in Single 18-Gauge ZMAX Face Mount Joist Hanger"
+    # LUS210Z is LUS210 in another finish (the same shape).
+    type: alias
+    source: //pub/svc/commerce/simpson-strong-tie/us:LUS210
+    url: https://www.lowes.com/pd/Simpson-Strong-Tie-LUS210Z-Double-Shear-Hanger-Z-Max/1118587
+    vendor: lowes
+    sku: "1118587"
+    count_per_sku: 1
+
+  lus24:
+    desc: "Simpson Strong-Tie LUS 2-in x 4-in Single 18-Gauge G90 Galvanized Face Mount Joist Hanger"
+    type: alias
+    source: //pub/svc/commerce/simpson-strong-tie/us:LUS24
+    url: https://www.lowes.com/pd/Simpson-Strong-Tie-LUS24-2-x-4-Double-Shear-Hanger/1002624400
+    vendor: lowes
+    sku: "1002624400"
+    count_per_sku: 1
+
+  lus24-2:
+    desc: "Simpson Strong-Tie LUS 2-in x 4-in Double 18-Gauge G90 Galvanized Face Mount Joist Hanger"
+    type: alias
+    source: //pub/svc/commerce/simpson-strong-tie/us:LUS24-2
+    url: https://www.lowes.com/pd/Simpson-Strong-Tie-LUS-Galvanized-Face-Mount-Joist-Hanger-for-Double-2x4/5001528593
+    vendor: lowes
+    sku: "5001528593"
+    count_per_sku: 1
+
+  lus24z:
+    desc: "Simpson Strong-Tie LUS 2-in x 4-in Single 18-Gauge ZMAX Face Mount Joist Hanger"
+    # LUS24Z is LUS24 in another finish (the same shape).
+    type: alias
+    source: //pub/svc/commerce/simpson-strong-tie/us:LUS24
+    url: https://www.lowes.com/pd/Simpson-Strong-Tie-Double-Shear-Hanger-Z-MAX/3006442
+    vendor: lowes
+    sku: "3006442"
+    count_per_sku: 1
+
+  lus26:
+    desc: "Simpson Strong-Tie LUS 2-in x 6-in Single 18-Gauge G90 Galvanized Face Mount Joist Hanger"
+    type: alias
+    source: //pub/svc/commerce/simpson-strong-tie/us:LUS26
+    url: https://www.lowes.com/pd/Simpson-Strong-Tie-LUS26-2-x-6-Double-Shear-Hanger/1187273
+    vendor: lowes
+    sku: "1187273"
+    count_per_sku: 1
+
+  lus26-2z:
+    desc: "Simpson Strong-Tie LUS 2-in x 6-in Double 18-Gauge ZMAX Face Mount Joist Hanger"
+    # LUS26-2Z is LUS26-2 in another finish (the same shape).
+    type: alias
+    source: //pub/svc/commerce/simpson-strong-tie/us:LUS26-2
+    url: https://www.lowes.com/pd/Simpson-Strong-Tie-LUS26-2Z-Double-Shear-Hanger-Z-Max/1156583
+    vendor: lowes
+    sku: "1156583"
+    count_per_sku: 1
+
+  lus26z:
+    desc: "Simpson Strong-Tie LUS 2-in x 6-in Single 18-Gauge ZMAX Face Mount Joist Hanger"
+    # LUS26Z is LUS26 in another finish (the same shape).
+    type: alias
+    source: //pub/svc/commerce/simpson-strong-tie/us:LUS26
+    url: https://www.lowes.com/pd/Simpson-Strong-Tie-LUS26Z-Double-Shear-Hanger-Z-Max/1203779
+    vendor: lowes
+    sku: "1203779"
+    count_per_sku: 1
+
+  lus28:
+    desc: "Simpson Strong-Tie LUS 2-in x 8-in Single 18-Gauge G90 Galvanized Face Mount Joist Hanger"
+    type: alias
+    source: //pub/svc/commerce/simpson-strong-tie/us:LUS28
+    url: https://www.lowes.com/pd/Simpson-Strong-Tie-LUS28-2-x-8-Double-Shear-Hanger/1187277
+    vendor: lowes
+    sku: "1187277"
+    count_per_sku: 1
+
+  lus28z:
+    desc: "Simpson Strong-Tie LUS 2-in x 8-in Single 18-Gauge ZMAX Face Mount Joist Hanger"
+    # LUS28Z is LUS28 in another finish (the same shape).
+    type: alias
+    source: //pub/svc/commerce/simpson-strong-tie/us:LUS28
+    url: https://www.lowes.com/pd/Simpson-Strong-Tie-Double-Shear-Hanger-Z-MAX/3006451
+    vendor: lowes
+    sku: "3006451"
+    count_per_sku: 1
+
+  msta18ss:
+    desc: "Simpson Strong-Tie MSTA 18-in 18-Gauge Stainless Steel Medium Strap Tie"
+    # MSTA18SS is MSTA18 in another finish (the same shape).
+    type: alias
+    source: //pub/svc/commerce/simpson-strong-tie/us:MSTA18
+    url: https://www.lowes.com/pd/Simpson-Strong-Tie-MSTA-18-in-18-Gauge-Stainless-Steel-Medium-Strap-Tie/5001528473
+    vendor: lowes
+    sku: "5001528473"
+    count_per_sku: 1

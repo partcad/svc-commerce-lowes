@@ -103,6 +103,33 @@ $ python -m pytest tests
 ```
 
 
+## Simpson Strong-Tie
+
+`//pub/svc/commerce/lowes/simpson-strong-tie` is Lowe's's Simpson Strong-Tie products, 35
+of them, as aliases of Simpson Strong-Tie's own parts in
+[`//pub/svc/commerce/simpson-strong-tie/us`](https://github.com/partcad/svc-commerce-simpson-strong-tie):
+its American range, a part per product code built from the product's own 3D
+model (IFC). Each alias is the SKU Lowe's sells it under, with as many to the
+SKU as its listing says; a product sold under a code of Lowe's's own is the part
+of the code it is a pack of (`SDWS22600DB-R50`, fifty `SDWS22600DB`) or another
+finish of (`LUS26Z`, the ZMAX finish of `LUS26`), and says so.
+
+Being an alias of Simpson Strong-Tie's part is what makes Lowe's a place to buy
+it: an assembly names the part itself, and `pc supply find` and
+`pc supply quote` find Lowe's with nothing more to declare:
+
+```shell
+$ pc supply find //pub/svc/commerce/simpson-strong-tie/us:LUS26
+...
+INFO:partcad://pub/svc/commerce/simpson-strong-tie/us:LUS26#1:
+		//pub/svc/commerce/homedepot:homedepot
+		//pub/svc/commerce/lowes:lowes
+```
+
+Simpson Strong-Tie's American range is served to users in the United States
+only, so these aliases are too. lowes.com turns automated clients away, so these were found on
+its product pages through a web search, and are kept by hand.
+
 ## Usage
 Get an estimate for an 8 ft. 4x4:
 
