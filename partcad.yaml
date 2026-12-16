@@ -1,5 +1,20 @@
 partcad: ">=0.8.0"
 name: //pub/svc/commerce/lowes
+
+# The wood each product of lumber and plywood below is: the option of the
+# standard's 'material' parameter it is sold as, a species from
+# //pub/std/manufacturing/material/wood. Named on the alias, it makes the alias
+# one of that species of the size, which is what a part cut from it names as its
+# stock. PartCAD 0.10.43 is the release that reads both - that catalogue, and an
+# alias's own values as part of what it is bought as - so an older one is shown
+# the aliases of the sizes alone, as before.
+{% set wood = partcad_version_major is defined and partcad_version_at_least("0.10.43") %}
+{% macro species(name) %}
+{% if wood %}
+    with:
+      material: "//pub/std/manufacturing/material/wood:{{ name }}"
+{% endif %}
+{% endmacro %}
 desc: The Lowe's online store.
 
 docs:
@@ -32,27 +47,34 @@ docs:
 
     Lumber and plywood are published as aliases of the sizes the standard
     names in `//pub/std/imperial/dimensional-lumber/stock`, each with the SKU
-    it is sold under. The geometry is the standard's, in its frame (width
-    along X, length along Y, thickness along Z).
+    it is sold under and the wood it is: the standard's `material`, a species
+    from `//pub/std/manufacturing/material/wood`. The geometry is the
+    standard's, in its frame (width along X, length along Y, thickness along
+    Z).
 
-    | Part                | Product                                                    | Standard size     | SKU        |
-    |---------------------|------------------------------------------------------------|-------------------|------------|
-    | `lumber/2x4x8`      | Top Choice 2-in x 4-in x 8-ft #2 Southern Yellow Pine      | `lumber/2x4x8`    | 1001854134 |
-    | `lumber/2x4x12`     | Top Choice 2-in x 4-in x 12-ft #2 & Better Spruce Pine Fir | `lumber/2x4x12`   | 1001041436 |
-    | `lumber/2x6x8`      | Top Choice 2-in x 6-in x 8-ft #2 Fir                       | `lumber/2x6x8`    | 4082904    |
-    | `lumber/4x4x8`      | 4-in x 4-in x 8-ft #2 & Better Douglas Fir (green)         | `lumber/4x4x8`    | 1000028905 |
-    | `plywood/23-32x4x8` | 23/32-in x 4-ft x 8-ft Southern Yellow Pine BC Sanded      | `plywood/3-4x4x8` | 1003140514 |
+    | Part                | Product                                                    | Standard size     | Wood                           | SKU        |
+    |---------------------|------------------------------------------------------------|-------------------|--------------------------------|------------|
+    | `lumber/2x4x8`      | Top Choice 2-in x 4-in x 8-ft #2 Southern Yellow Pine      | `lumber/2x4x8`    | `southern-yellow-pine`         | 1001854134 |
+    | `lumber/2x4x12`     | Top Choice 2-in x 4-in x 12-ft #2 & Better Spruce Pine Fir | `lumber/2x4x12`   | `spruce-pine-fir`              | 1001041436 |
+    | `lumber/2x6x8`      | Top Choice 2-in x 6-in x 8-ft #2 Fir                       | `lumber/2x6x8`    | `douglas-fir-larch`            | 4082904    |
+    | `lumber/4x4x8`      | 4-in x 4-in x 8-ft #2 & Better Douglas Fir (green)         | `lumber/4x4x8`    | `douglas-fir-larch`            | 1000028905 |
+    | `plywood/23-32x4x8` | 23/32-in x 4-ft x 8-ft Southern Yellow Pine BC Sanded      | `plywood/3-4x4x8` | `southern-yellow-pine-plywood` | 1003140514 |
 
-    A part cut to size names the standard size as its stock, and lists this
-    store among its package's `suppliers:`. Being an alias of that size is what
-    makes this store a place to buy it, and any other store that publishes an
-    alias of the same size is one too (Home Depot does), so the part is bought
-    from whichever of them is asked:
+    "Fir", which the 2x6 is sold as, names no species group; it is taken to be
+    Douglas fir-larch, as the 4x4's fir is. The 4x4 is sold green and is
+    catalogued as the dry wood it becomes.
+
+    A part cut to size names the standard size, in the wood it wants, as its
+    stock, and lists this store among its package's `suppliers:`. Being an
+    alias of that size in that wood is what makes this store a place to buy
+    it, and any other store that publishes an alias of the same is one too
+    (Home Depot does, for a Douglas fir-larch 4x4), so the part is bought from
+    whichever of them is asked:
 
     ```yaml
     manufacturing:
       method: subtractive
-      source: //pub/std/imperial/dimensional-lumber/stock:lumber/4x4x8
+      source: "//pub/std/imperial/dimensional-lumber/stock:lumber/4x4x8;material=//pub/std/manufacturing/material/wood:douglas-fir-larch"
       cut:
         cuts:
           - along: +Y
@@ -61,7 +83,8 @@ docs:
 
     Naming the product here instead (`//pub/svc/commerce/lowes:lumber/4x4x8`)
     still works, and buys it here first. Being bought through an alias needs
-    PartCAD 0.10.8 or later.
+    PartCAD 0.10.8 or later, and by its wood 0.10.43 or later; an older
+    PartCAD sees the aliases of the sizes alone.
 
     The generic templates `dimensional-lumber` and `plywood` are still here:
     the store's products of any size, with the vendor and **no SKU**, since
@@ -78,31 +101,7 @@ docs:
     | `screws/sdws22600db` | Simpson Strong-Tie Strong-Drive SDWS Timber 0.220 x 6-in (SDWS22600DB-RP1) | 1002703110 | 1        |
     | `screws/spax-8x2`    | SPAX #8 x 2-in Yellow Zinc Flat Head Interior Wood Screws        | 5001699237 | 161      |
 
-    ### Choosing a store
-
-    Prices differ from one store to the next. Quotes are for the store the
-    provider's `storeNumber` names, Lowe's of Mooresville, NC unless it is told
-    otherwise. Ask a store of your own with a provider of your own:
-
-    ```yaml
-    providers:
-      lowes-near-me:
-        type: enrich
-        source: //pub/svc/commerce/lowes:lowes
-        with:
-          storeNumber: "1234"
-          zipCode: "12345"
-    ```
-
-    ### Development
-
-    The provider is `lowes.py`. Its tests run it the way PartCAD does, against
-    pages made up in the shapes lowes.com uses, and ask lowes.com for nothing:
-
-    ```shell
-    $ pip install pytest -r requirements.txt
-    $ python -m pytest tests
-    ```
+    ### Lowe's categories
 
     Lowe's categories are packages too (`hardware/structural-hardware/...`),
     each listing, as lowes.com does today, the products of brands PartCAD has
@@ -128,6 +127,32 @@ docs:
 
     ```shell
     $ pc supply quote --provider lowes hardware/fasteners/nuts/hex_nuts/4_mm_0_7_zinc_plated_steel_hex_nut_16_count#20
+    ```
+
+    ### Choosing a store
+
+    Prices differ from one store to the next. Quotes are for the store the
+    provider's `storeNumber` names, Lowe's of Mooresville, NC unless it is told
+    otherwise. Ask a store of your own with a provider of your own:
+
+    ```yaml
+    providers:
+      lowes-near-me:
+        type: enrich
+        source: //pub/svc/commerce/lowes:lowes
+        with:
+          storeNumber: "1234"
+          zipCode: "12345"
+    ```
+
+    ### Development
+
+    The provider is `lowes.py`. Its tests run it the way PartCAD does, against
+    pages made up in the shapes lowes.com uses, and ask lowes.com for nothing:
+
+    ```shell
+    $ pip install pytest -r requirements.txt
+    $ python -m pytest tests
     ```
 
 dependencies:
@@ -235,6 +260,8 @@ parts:
     vendor: lowes
     sku: "1001854134"
     count_per_sku: 1
+    # Sold as Southern Yellow Pine.
+{{ species("southern-yellow-pine") }}
 
   lumber/2x4x12:
     desc: "Top Choice 2-in x 4-in x 12-ft #2 & Better Spruce Pine Fir Kiln-Dried Lumber"
@@ -244,6 +271,8 @@ parts:
     vendor: lowes
     sku: "1001041436"
     count_per_sku: 1
+    # Sold as Spruce Pine Fir.
+{{ species("spruce-pine-fir") }}
 
   lumber/2x6x8:
     desc: "Top Choice 2-in x 6-in x 8-ft #2 Fir Kiln-Dried Lumber"
@@ -253,6 +282,10 @@ parts:
     vendor: lowes
     sku: "4082904"
     count_per_sku: 1
+    # Sold as "Fir", which names no species group. Taken to be Douglas
+    # fir-larch, as the fir of the 4x4 below is; where the grade stamp on the
+    # boards says Hem-Fir, this is "hem-fir".
+{{ species("douglas-fir-larch") }}
 
   lumber/4x4x8:
     desc: "4-in x 4-in x 8-ft #2 & Better Douglas Fir Green Lumber"
@@ -266,6 +299,8 @@ parts:
     vendor: lowes
     sku: "1000028905"
     count_per_sku: 1
+    # Sold as Douglas Fir, and green: catalogued as the dry wood it becomes.
+{{ species("douglas-fir-larch") }}
 
   plywood/23-32x4x8:
     desc: 23/32-in x 4-ft x 8-ft Southern Yellow Pine BC Sanded Plywood
@@ -275,6 +310,8 @@ parts:
     vendor: lowes
     sku: "1003140514"
     count_per_sku: 1
+    # Sold as Southern Yellow Pine plywood.
+{{ species("southern-yellow-pine-plywood") }}
 
   # Screws for wood: the ones '//pub/furniture/workspace/basic' is put
   # together with. Home Depot's package draws them (from the sizes their

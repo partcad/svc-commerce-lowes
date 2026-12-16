@@ -30,27 +30,34 @@ not one.
 
 Lumber and plywood are published as aliases of the sizes the standard
 names in `//pub/std/imperial/dimensional-lumber/stock`, each with the SKU
-it is sold under. The geometry is the standard's, in its frame (width
-along X, length along Y, thickness along Z).
+it is sold under and the wood it is: the standard's `material`, a species
+from `//pub/std/manufacturing/material/wood`. The geometry is the
+standard's, in its frame (width along X, length along Y, thickness along
+Z).
 
-| Part                | Product                                                    | Standard size     | SKU        |
-|---------------------|------------------------------------------------------------|-------------------|------------|
-| `lumber/2x4x8`      | Top Choice 2-in x 4-in x 8-ft #2 Southern Yellow Pine      | `lumber/2x4x8`    | 1001854134 |
-| `lumber/2x4x12`     | Top Choice 2-in x 4-in x 12-ft #2 & Better Spruce Pine Fir | `lumber/2x4x12`   | 1001041436 |
-| `lumber/2x6x8`      | Top Choice 2-in x 6-in x 8-ft #2 Fir                       | `lumber/2x6x8`    | 4082904    |
-| `lumber/4x4x8`      | 4-in x 4-in x 8-ft #2 & Better Douglas Fir (green)         | `lumber/4x4x8`    | 1000028905 |
-| `plywood/23-32x4x8` | 23/32-in x 4-ft x 8-ft Southern Yellow Pine BC Sanded      | `plywood/3-4x4x8` | 1003140514 |
+| Part                | Product                                                    | Standard size     | Wood                           | SKU        |
+|---------------------|------------------------------------------------------------|-------------------|--------------------------------|------------|
+| `lumber/2x4x8`      | Top Choice 2-in x 4-in x 8-ft #2 Southern Yellow Pine      | `lumber/2x4x8`    | `southern-yellow-pine`         | 1001854134 |
+| `lumber/2x4x12`     | Top Choice 2-in x 4-in x 12-ft #2 & Better Spruce Pine Fir | `lumber/2x4x12`   | `spruce-pine-fir`              | 1001041436 |
+| `lumber/2x6x8`      | Top Choice 2-in x 6-in x 8-ft #2 Fir                       | `lumber/2x6x8`    | `douglas-fir-larch`            | 4082904    |
+| `lumber/4x4x8`      | 4-in x 4-in x 8-ft #2 & Better Douglas Fir (green)         | `lumber/4x4x8`    | `douglas-fir-larch`            | 1000028905 |
+| `plywood/23-32x4x8` | 23/32-in x 4-ft x 8-ft Southern Yellow Pine BC Sanded      | `plywood/3-4x4x8` | `southern-yellow-pine-plywood` | 1003140514 |
 
-A part cut to size names the standard size as its stock, and lists this
-store among its package's `suppliers:`. Being an alias of that size is what
-makes this store a place to buy it, and any other store that publishes an
-alias of the same size is one too (Home Depot does), so the part is bought
-from whichever of them is asked:
+"Fir", which the 2x6 is sold as, names no species group; it is taken to be
+Douglas fir-larch, as the 4x4's fir is. The 4x4 is sold green and is
+catalogued as the dry wood it becomes.
+
+A part cut to size names the standard size, in the wood it wants, as its
+stock, and lists this store among its package's `suppliers:`. Being an
+alias of that size in that wood is what makes this store a place to buy
+it, and any other store that publishes an alias of the same is one too
+(Home Depot does, for a Douglas fir-larch 4x4), so the part is bought from
+whichever of them is asked:
 
 ```yaml
 manufacturing:
   method: subtractive
-  source: //pub/std/imperial/dimensional-lumber/stock:lumber/4x4x8
+  source: "//pub/std/imperial/dimensional-lumber/stock:lumber/4x4x8;material=//pub/std/manufacturing/material/wood:douglas-fir-larch"
   cut:
     cuts:
       - along: +Y
@@ -59,7 +66,8 @@ manufacturing:
 
 Naming the product here instead (`//pub/svc/commerce/lowes:lumber/4x4x8`)
 still works, and buys it here first. Being bought through an alias needs
-PartCAD 0.10.8 or later.
+PartCAD 0.10.8 or later, and by its wood 0.10.43 or later; an older
+PartCAD sees the aliases of the sizes alone.
 
 The generic templates `dimensional-lumber` and `plywood` are still here:
 the store's products of any size, with the vendor and **no SKU**, since
@@ -75,6 +83,27 @@ the SKU Lowe's sells it under and as many as come with it.
 |----------------------|------------------------------------------------------------------|------------|----------|
 | `screws/sdws22600db` | Simpson Strong-Tie Strong-Drive SDWS Timber 0.220 x 6-in (SDWS22600DB-RP1) | 1002703110 | 1        |
 | `screws/spax-8x2`    | SPAX #8 x 2-in Yellow Zinc Flat Head Interior Wood Screws        | 5001699237 | 161      |
+
+
+## Usage
+Get an estimate for an 8 ft. 4x4:
+
+```shell
+$ pc supply quote --provider lowes lumber/4x4x8
+```
+
+The quote's cart ID is `None`: nothing is put in a cart at lowes.com. Add
+`--json` for the price of each SKU and the product page it was read from:
+
+```shell
+$ pc -q supply quote --json --provider lowes lumber/2x4x8#6 lumber/4x4x8#4
+```
+
+Get an estimate for 20 M4 hex nuts, which come in packs of 16 (two packs):
+
+```shell
+$ pc supply quote --provider lowes hardware/fasteners/nuts/hex_nuts/4_mm_0_7_zinc_plated_steel_hex_nut_16_count#20
+```
 
 ### Choosing a store
 
@@ -119,9 +148,11 @@ $ pc list parts //pub/svc/commerce/lowes/hardware/structural-hardware/joist-hang
 
 Today that brand is Simpson Strong-Tie, whose parts are its American range in
 [`//pub/svc/commerce/simpson-strong-tie/us`](https://github.com/partcad/svc-commerce-simpson-strong-tie),
-each built from the product's own 3D model. A product sold under a code of
-Lowe's own is the part of the code it is a pack of (`DTT2Z-R2`, two `DTT2Z`) or
-another finish of (`LUS26Z`, the ZMAX finish of `LUS26`), and says so. Being an
+each built from the product's own 3D model - and not every one of them: a part
+Simpson Strong-Tie's index refuses, a model of several solids or of faces around
+no solid, is in no category here either. A product sold under a code of Lowe's
+own is the part of the code it is a pack or another finish of (`LUS26Z`, the
+ZMAX finish of `LUS26`), and says so. Being an
 alias of the brand's part is what makes Lowe's a place to buy it: an assembly
 names the part itself, and `pc supply find` and `pc supply quote` find Lowe's
 with nothing more to declare:
@@ -143,27 +174,6 @@ product pages as a web search lists them, and is kept by hand; where lowes.com
 turns the plugin away too, a category says so and lists nothing. Naming a
 product (`lus26z`) and searching are answered from the mapping. Simpson
 Strong-Tie's American range is served to users in the United States.
-
-## Usage
-Get an estimate for an 8 ft. 4x4:
-
-```shell
-$ pc supply quote --provider lowes lumber/4x4x8
-```
-
-The quote's cart ID is `None`: nothing is put in a cart at lowes.com. Add
-`--json` for the price of each SKU and the product page it was read from:
-
-```shell
-$ pc -q supply quote --json --provider lowes lumber/2x4x8#6 lumber/4x4x8#4
-```
-
-Get an estimate for 20 M4 hex nuts, which come in packs of 16 (two packs):
-
-```shell
-$ pc supply quote --provider lowes hardware/fasteners/nuts/hex_nuts/4_mm_0_7_zinc_plated_steel_hex_nut_16_count#20
-```
-
 
 <br/><br/>
 
