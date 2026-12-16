@@ -103,20 +103,28 @@ $ python -m pytest tests
 ```
 
 
-## Simpson Strong-Tie
+## Lowe's categories, and the brands' parts in them
 
-`//pub/svc/commerce/lowes/simpson-strong-tie` is Lowe's's Simpson Strong-Tie products, 35
-of them, as aliases of Simpson Strong-Tie's own parts in
-[`//pub/svc/commerce/simpson-strong-tie/us`](https://github.com/partcad/svc-commerce-simpson-strong-tie):
-its American range, a part per product code built from the product's own 3D
-model (IFC). Each alias is the SKU Lowe's sells it under, with as many to the
-SKU as its listing says; a product sold under a code of Lowe's's own is the part
-of the code it is a pack of (`SDWS22600DB-R50`, fifty `SDWS22600DB`) or another
-finish of (`LUS26Z`, the ZMAX finish of `LUS26`), and says so.
+Lowe's own categories are packages, as lowes.com has them -
+`//pub/svc/commerce/lowes/hardware/structural-hardware/joist-hangers` and the
+others beside it - and each lists the products lowes.com lists in it today of
+a brand PartCAD has the parts of, each a part of type `alias` of the brand's
+own part with the SKU Lowe's sells it under (its product ID):
 
-Being an alias of Simpson Strong-Tie's part is what makes Lowe's a place to buy
-it: an assembly names the part itself, and `pc supply find` and
-`pc supply quote` find Lowe's with nothing more to declare:
+```shell
+$ pc list parts //pub/svc/commerce/lowes/hardware/structural-hardware/joist-hangers
+	lus26     Simpson Strong-Tie LUS 2-in x 6-in Single 18-Gauge G90 galvanized Face mount joist hanger
+	lus26z    ... (drawn as LUS26, of which it is another finish)
+```
+
+Today that brand is Simpson Strong-Tie, whose parts are its American range in
+[`//pub/svc/commerce/simpson-strong-tie/us`](https://github.com/partcad/svc-commerce-simpson-strong-tie),
+each built from the product's own 3D model. A product sold under a code of
+Lowe's own is the part of the code it is a pack of (`DTT2Z-R2`, two `DTT2Z`) or
+another finish of (`LUS26Z`, the ZMAX finish of `LUS26`), and says so. Being an
+alias of the brand's part is what makes Lowe's a place to buy it: an assembly
+names the part itself, and `pc supply find` and `pc supply quote` find Lowe's
+with nothing more to declare:
 
 ```shell
 $ pc supply find //pub/svc/commerce/simpson-strong-tie/us:LUS26
@@ -126,9 +134,15 @@ INFO:partcad://pub/svc/commerce/simpson-strong-tie/us:LUS26#1:
 		//pub/svc/commerce/lowes:lowes
 ```
 
-Simpson Strong-Tie's American range is served to users in the United States
-only, so these aliases are too. lowes.com turns automated clients away, so these were found on
-its product pages through a web search, and are kept by hand.
+`catalog.py` serves them; the categories (`catalog/categories.json`) and which
+of a brand's parts each of its products at Lowe's is (`catalog/<brand>.json`,
+by product ID) are kept in the package, the products in a category are asked
+of lowes.com when it is listed, and kept for a day. lowes.com turns automated
+clients away from where this was written, so the mapping was made from its
+product pages as a web search lists them, and is kept by hand; where lowes.com
+turns the plugin away too, a category says so and lists nothing. Naming a
+product (`lus26z`) and searching are answered from the mapping. Simpson
+Strong-Tie's American range is served to users in the United States.
 
 ## Usage
 Get an estimate for an 8 ft. 4x4:
