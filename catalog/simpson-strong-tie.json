@@ -25,16 +25,6 @@
    "model": "BC46",
    "code": "BC46"
   },
-  "1002693834": {
-   "model": "DTT2Z",
-   "code": "DTT2Z"
-  },
-  "1002708646": {
-   "model": "DTT2Z-R2",
-   "code": "DTT2Z",
-   "as": "pack",
-   "count": 2
-  },
   "1002739996": {
    "model": "HDU2",
    "code": "HDU2-SDS2.5",
@@ -99,10 +89,6 @@
    "code": "A35",
    "as": "finish"
   },
-  "3006427": {
-   "model": "ABA44Z",
-   "code": "ABA44Z"
-  },
   "3006442": {
    "model": "LUS24Z",
    "code": "LUS24",
@@ -126,10 +112,6 @@
   "5001171839": {
    "model": "H6",
    "code": "H6"
-  },
-  "5001171977": {
-   "model": "ABU88RZ",
-   "code": "ABU88RZ"
   },
   "5001172011": {
    "model": "H10S",

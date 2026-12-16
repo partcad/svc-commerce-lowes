@@ -49,7 +49,11 @@ class FakeLowes:
             # Not a product of the mapping.
             ("9999999", "Some-Other-Hanger", "Some other hanger"),
         ] + [("8%06d" % n, "Filler-%d" % n, "Filler %d" % n) for n in range(21)]
-        second = [("1002708646", "Simpson-Strong-Tie-DTT-2-Pack", "DTT 2-in x 4-in ZMAX Deck Tension Tie (2-Pack)")]
+        second = [
+            ("1002550288", "Simpson-Strong-Tie-A35-2-Pack", "A35 ZMAX Framing Angle (2-Pack)"),
+            # Drawn as DTT2Z, a part Simpson Strong-Tie's index refuses: no part here either.
+            ("1002708646", "Simpson-Strong-Tie-DTT-2-Pack", "DTT 2-in x 4-in ZMAX Deck Tension Tie (2-Pack)"),
+        ]
         self.pages = {LISTING: page(first), LISTING + "?offset=24": page(second)}
 
     def urlopen(self, request, timeout=None):
@@ -98,7 +102,7 @@ def test_the_categories_are_lowes_s(ask):
 
 def test_a_category_lists_the_brand_s_products_that_are_its_parts(ask, site):
     parts = ask("objects/part", HANGERS)
-    assert list(parts) == ["lus26", "lus26z", "dtt2z-r2"]
+    assert list(parts) == ["lus26", "lus26z", "a35"]
     assert parts["lus26"] == {
         "type": "alias",
         "source": "//pub/svc/commerce/simpson-strong-tie/us:LUS26",
@@ -111,7 +115,7 @@ def test_a_category_lists_the_brand_s_products_that_are_its_parts(ask, site):
     assert parts["lus26z"]["desc"] == (
         "Simpson Strong-Tie LUS 2-in x 6-in ZMAX Joist Hanger (drawn as LUS26, of which it is another finish)"
     )
-    assert parts["dtt2z-r2"]["count_per_sku"] == 2 and parts["dtt2z-r2"]["source"].endswith(":DTT2Z")
+    assert parts["a35"]["count_per_sku"] == 2 and parts["a35"]["source"].endswith(":A35")
     assert [urllib.parse.urlsplit(u).query for u in site.requested] == ["", "offset=24"]
 
 
@@ -140,5 +144,8 @@ def test_every_mapped_product_is_a_part_of_the_index_the_mapping_names():
     index = PACKAGE.parent / "svc-commerce-simpson-strong-tie" / "catalogs" / "us.json"
     if not index.exists():
         pytest.skip("no checkout of svc-commerce-simpson-strong-tie beside this one")
-    parts = json.loads(index.read_text(encoding="utf-8"))["parts"]
-    assert {p["code"] for p in mapping["products"].values()} <= set(parts)
+    index = json.loads(index.read_text(encoding="utf-8"))
+    codes = {p["code"] for p in mapping["products"].values()}
+    assert codes <= set(index["parts"])
+    # Nor one the index refuses: the catalogue leaves it out, and an alias of it would name nothing.
+    assert not codes & set(index.get("refused") or {}), "take the products of refused parts out of the mapping"
