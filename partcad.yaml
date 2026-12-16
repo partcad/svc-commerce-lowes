@@ -101,6 +101,14 @@ docs:
     | `screws/sdws22600db` | Simpson Strong-Tie Strong-Drive SDWS Timber 0.220 x 6-in (SDWS22600DB-RP1) | 1002703110 | 1        |
     | `screws/spax-8x2`    | SPAX #8 x 2-in Yellow Zinc Flat Head Interior Wood Screws        | 5001699237 | 161      |
 
+    ### Lowe's categories
+
+    Lowe's categories are packages too (`hardware/structural-hardware/...`),
+    each listing, as lowes.com does today, the products of brands PartCAD has
+    the parts of, as aliases of them (Simpson Strong-Tie's, for users in the
+    United States) - so `pc supply quote` of
+    `//pub/svc/commerce/simpson-strong-tie/us:LUS26` finds this store.
+
   usage: |
     Get an estimate for an 8 ft. 4x4:
 
@@ -152,6 +160,13 @@ dependencies:
     onlyInRoot: true
     type: git
     url: https://github.com/partcad/partcad-index.git
+  # Lowe's departments, as lowes.com has them, and the categories below them:
+  # each one lists Lowe's products of the brands PartCAD has the parts of (see
+  # catalog.py).
+  hardware:
+    type: external
+    plugin: :catalog_hardware
+    desc: Lowe's Hardware department, by its categories.
 
 # The store supplies its own products: a part of this package is looked for at
 # the providers this package lists.
@@ -174,6 +189,26 @@ providers:
       currency:
         type: string
         default: USD
+
+repositories:
+  # Lowe's categories (catalog/categories.json), each listing lowes.com's
+  # products in it that are a brand's parts (catalog/<brand>.json), as aliases
+  # of them. One department to an enrich of it: a dependency names a plugin,
+  # and a department is the top of a tree of categories.
+  catalog:
+    type: basic
+    path: catalog.py
+    desc: Lowe's categories, each listing its products of a brand PartCAD has the parts of, as aliases of them.
+    parameters:
+      department:
+        type: string
+        default: ""
+        desc: Which of Lowe's departments, as catalog/categories.json names it.
+  catalog_hardware:
+    type: enrich
+    source: catalog
+    with:
+      department: hardware
 
 render:
   readme:

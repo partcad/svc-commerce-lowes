@@ -1,0 +1,48 @@
+{
+ "departments": [
+  {
+   "name": "Hardware",
+   "slug": "hardware",
+   "path": "hardware",
+   "id": "4294934474",
+   "children": [
+    {
+     "name": "Structural Hardware",
+     "slug": "structural-hardware",
+     "path": "structural-hardware",
+     "id": "4294711043",
+     "children": [
+      {
+       "name": "Angles, Brackets & Braces",
+       "slug": "angles-brackets-braces",
+       "path": "structural-hardware/angles-brackets-braces",
+       "id": "4294711038",
+       "children": []
+      },
+      {
+       "name": "Base & Cap Hardware",
+       "slug": "base-cap-hardware",
+       "path": "structural-hardware/base-cap-hardware",
+       "id": "853567389",
+       "children": []
+      },
+      {
+       "name": "Joist Hangers",
+       "slug": "joist-hangers",
+       "path": "structural-hardware/joist-hangers",
+       "id": "4294711039",
+       "children": []
+      },
+      {
+       "name": "Straps & Ties",
+       "slug": "straps-ties",
+       "path": "structural-hardware/straps-ties",
+       "id": "2200994369",
+       "children": []
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,146 @@
+{
+ "brand": "Simpson Strong-Tie",
+ "id": "4294965588",
+ "path": "simpson-strong-tie",
+ "source": "//pub/svc/commerce/simpson-strong-tie/us",
+ "products": {
+  "1002550288": {
+   "model": "A35",
+   "code": "A35"
+  },
+  "1002624400": {
+   "model": "LUS24",
+   "code": "LUS24"
+  },
+  "1002624460": {
+   "model": "L90Z",
+   "code": "L90",
+   "as": "finish"
+  },
+  "1002624520": {
+   "model": "L50",
+   "code": "L50"
+  },
+  "1002624550": {
+   "model": "BC46",
+   "code": "BC46"
+  },
+  "1002739996": {
+   "model": "HDU2",
+   "code": "HDU2-SDS2.5",
+   "as": "kit"
+  },
+  "1002748640": {
+   "model": "H10A",
+   "code": "H10A"
+  },
+  "1002748772": {
+   "model": "H2.5A",
+   "code": "H2.5A"
+  },
+  "1002965794": {
+   "model": "L90",
+   "code": "L90"
+  },
+  "1003166404": {
+   "model": "L70",
+   "code": "L70"
+  },
+  "1005125": {
+   "model": "H2.5AZ",
+   "code": "H2.5A",
+   "as": "finish"
+  },
+  "1103157": {
+   "model": "L70Z",
+   "code": "L70",
+   "as": "finish"
+  },
+  "1118587": {
+   "model": "LUS210Z",
+   "code": "LUS210",
+   "as": "finish"
+  },
+  "1156583": {
+   "model": "LUS26-2Z",
+   "code": "LUS26-2",
+   "as": "finish"
+  },
+  "1187273": {
+   "model": "LUS26",
+   "code": "LUS26"
+  },
+  "1187277": {
+   "model": "LUS28",
+   "code": "LUS28"
+  },
+  "1203779": {
+   "model": "LUS26Z",
+   "code": "LUS26",
+   "as": "finish"
+  },
+  "3006424": {
+   "model": "A35SS",
+   "code": "A35",
+   "as": "finish"
+  },
+  "3006426": {
+   "model": "A35Z",
+   "code": "A35",
+   "as": "finish"
+  },
+  "3006442": {
+   "model": "LUS24Z",
+   "code": "LUS24",
+   "as": "finish"
+  },
+  "3006451": {
+   "model": "LUS28Z",
+   "code": "LUS28",
+   "as": "finish"
+  },
+  "3044700": {
+   "model": "L50Z",
+   "code": "L50",
+   "as": "finish"
+  },
+  "3047115": {
+   "model": "BCS2-2/4Z",
+   "code": "BCS2-2/4",
+   "as": "finish"
+  },
+  "5001171839": {
+   "model": "H6",
+   "code": "H6"
+  },
+  "5001172011": {
+   "model": "H10S",
+   "code": "H10S"
+  },
+  "5001172055": {
+   "model": "H14",
+   "code": "H14"
+  },
+  "5001528473": {
+   "model": "MSTA18SS",
+   "code": "MSTA18",
+   "as": "finish"
+  },
+  "5001528593": {
+   "model": "LUS24-2",
+   "code": "LUS24-2"
+  },
+  "5001528893": {
+   "model": "ABU1010RZ",
+   "code": "ABU1010RZ"
+  },
+  "5001880715": {
+   "model": "AC4",
+   "code": "AC4"
+  },
+  "5015577283": {
+   "model": "LSTA15",
+   "code": "LSTA15"
+  }
+ }
+}
