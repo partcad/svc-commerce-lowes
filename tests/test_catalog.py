@@ -137,8 +137,8 @@ def test_a_partcad_that_sends_the_key_alone(ask):
 
 def test_every_mapped_product_is_a_part_of_the_index_the_mapping_names():
     mapping = json.loads((PACKAGE / "catalog" / "simpson-strong-tie.json").read_text(encoding="utf-8"))
-    index = PACKAGE.parent / "svc-commerce-sap" / "catalogs" / "strongtie-us.json"
+    index = PACKAGE.parent / "svc-commerce-simpson-strong-tie" / "catalogs" / "us.json"
     if not index.exists():
-        pytest.skip("no checkout of svc-commerce-sap beside this one")
+        pytest.skip("no checkout of svc-commerce-simpson-strong-tie beside this one")
     parts = json.loads(index.read_text(encoding="utf-8"))["parts"]
     assert {p["code"] for p in mapping["products"].values()} <= set(parts)
